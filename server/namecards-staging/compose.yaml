@@ -1,4 +1,4 @@
-# Materi 04: STAGING (port 8081) di folder ~/namecards-staging
+# Materi 05: STAGING (port 8081) di folder ~/namecards-staging — kini dengan healthcheck
 # Simpan di server, lalu ganti `partamayasa` dengan nama akun GitHub-mu (huruf kecil semua).
 # Nilai TAG ditulis otomatis oleh pipeline ke berkas .env di folder yang sama.
 services:
@@ -7,3 +7,9 @@ services:
     ports:
       - "8081:80"
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider",
+             "http://127.0.0.1/cards/contoh-kartu.html"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

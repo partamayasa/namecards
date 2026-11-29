@@ -1,4 +1,4 @@
-# Materi 04: PRODUCTION (port 8080) di folder ~/namecards
+# Materi 05: PRODUCTION (port 8080) di folder ~/namecards — kini dengan healthcheck
 # Simpan di server, lalu ganti `partamayasa` dengan nama akun GitHub-mu (huruf kecil semua).
 # Nilai TAG ditulis otomatis oleh pipeline ke berkas .env di folder yang sama.
 services:
@@ -7,3 +7,9 @@ services:
     ports:
       - "8080:80"
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider",
+             "http://127.0.0.1/cards/contoh-kartu.html"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
